@@ -26,8 +26,9 @@
   <div class="wrap">
     <div class="section-head">
       <h2 data-i18n="subjects_title"></h2>
+      <p data-i18n="structure_note"></p>
     </div>
-    <div class="subject-grid" id="subject-cards"></div>
+    <div id="semesters" class="stack"></div>
   </div>
 </section>
 
@@ -58,26 +59,46 @@
   document.getElementById('p-desc').textContent = prog.description[lang];
   document.getElementById('p-meta').innerHTML = `
     <span><b>${prog.hours}</b>${t('program_hours')}</span>
+    <span><b>${programCredits(prog)}</b>${t('credits_label')}</span>
     <span><b>${prog.subjects.length}</b>${t('program_subjects')}</span>
     <span><b>${prog.level}</b>Level</span>`;
 
-  const sgrid = document.getElementById('subject-cards');
-  prog.subjects.forEach(sid => {
-    const s = DB.subjects[sid];
-    if (!s) return;
-    const a = document.createElement('a');
-    a.className = 'tb-card';
-    a.href = `subject.html?id=${sid}`;
-    a.innerHTML = `
-      <div class="tb-corner tl"></div><div class="tb-corner br"></div>
-      <div class="tb-code">${s.code}</div>
-      <h3>${s.title[lang]}</h3>
-      <p class="desc">${(s.description && s.description[lang]) || (s.stub ? t('coming_soon') : '')}</p>
-      <div class="tb-stamp">
-        <div><span class="k">${t('program_hours')}</span>${s.hours}</div>
-        <div><span class="k">Level</span>${difficultyLabel(s.difficulty)}</div>
-      </div>`;
-    sgrid.appendChild(a);
+  // Semestrlər və fənn statusları
+  const statuses = getSubjectStatuses(prog);
+  const wrap = document.getElementById('semesters');
+  getSemesters(prog).forEach(sem => {
+    const doneCount = sem.subjects.filter(isSubjectComplete).length;
+    const block = document.createElement('div');
+    block.className = 'sem-block';
+    block.innerHTML = `
+      <div class="sem-head">
+        <span class="sem-num">${t('sem_label')} ${sem.number}</span>
+        <span class="sem-meta">${sem.credits} ${t('credits_label')} · ${sem.subjects.length} ${t('program_subjects')} · ${doneCount}/${sem.subjects.length}</span>
+      </div>
+      <div class="subject-grid"></div>`;
+    const grid = block.querySelector('.subject-grid');
+
+    sem.subjects.forEach(sid => {
+      const s = DB.subjects[sid];
+      const st = statuses[sid];
+      const locked = st === 'locked';
+      const el = document.createElement(locked ? 'div' : 'a');
+      el.className = `tb-card sub-card st-${st}`;
+      if (!locked) el.href = `subject.html?id=${sid}`;
+      el.innerHTML = `
+        <div class="tb-corner tl"></div><div class="tb-corner br"></div>
+        <div class="tb-code">${s ? s.code : sid}</div>
+        <h3>${s ? s.title[lang] : sid}</h3>
+        <p class="desc">${(s && s.description && s.description[lang]) || (s ? t('coming_soon') : '')}</p>
+        <div class="tb-stamp">
+          <div><span class="k">${t('program_hours')}</span>${s ? s.hours : '—'}</div>
+          <div><span class="k">${t('credits_label')}</span>${subjectCredits(sid)}</div>
+        </div>
+        <span class="status-pill sp-${st}">${t('status_' + st)}</span>
+        ${locked ? `<p class="desc" style="margin-top:6px;">${t('locked_hint')}</p>` : ''}`;
+      grid.appendChild(el);
+    });
+    wrap.appendChild(block);
   });
 
   const roles = document.getElementById('role-list');
@@ -87,13 +108,14 @@
     roles.appendChild(span);
   });
 
+  // İrəliləyiş və sertifikat
   const comp = programCompletion(prog);
   document.getElementById('prog-fill').style.width = comp.percent + '%';
   const cta = document.getElementById('diploma-cta');
   if (comp.complete) {
     cta.innerHTML = `<a class="btn btn-primary" href="certificate.html?program=${prog.id}">${t('get_diploma')}</a>`;
-  } else if (comp.total > 0) {
-    cta.innerHTML = `<span class="pill">${comp.done}/${comp.total} ${t('subjects_done_count')}</span>`;
+  } else {
+    cta.innerHTML = `<span class="pill">${comp.done}/${comp.total} ${t('subjects_done_count')} · ${comp.earned}/${comp.credits} ${t('credits_label')}</span>`;
   }
 </script>
 </body>

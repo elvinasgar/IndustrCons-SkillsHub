@@ -162,6 +162,7 @@
         });
         const pct = Math.round((correct / s.tasks.length) * 100);
         const pass = pct >= 70;
+        if (pass) markSubjectPassed(sid, 'challenge', pct);
         const resultEl = document.getElementById('challenge-result');
         resultEl.innerHTML = `
           <p style="font-family:var(--mono);font-size:1.4rem;color:${pass ? 'var(--cyan)' : 'var(--amber)'};font-weight:600;">${t('challenge_score_label')}: ${pct}%</p>

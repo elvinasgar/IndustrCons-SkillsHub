@@ -15,6 +15,10 @@ function setTaskDone(subjectId, taskId, done) {
   p[subjectId] = p[subjectId] || {};
   if (done) p[subjectId][taskId] = true; else delete p[subjectId][taskId];
   localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+  const s = DB.subjects[subjectId];
+  if (done && s && !s.stub && s.tasks && Object.keys(p[subjectId]).length >= s.tasks.length) {
+    markSubjectPassed(subjectId, "tasks", 100);
+  }
 }
 function isTaskDone(subjectId, taskId) {
   const p = getProgress();
@@ -31,7 +35,7 @@ function renderHeader(active) {
   document.getElementById("site-header").innerHTML = `
     <div class="wrap">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img class="brand-logo" src="assets/logo.png" alt="IndustrCons" onerror="this.outerHTML='<span class=&quot;brand-mark&quot; aria-hidden=&quot;true&quot;></span>'">
         <span data-i18n="brand"></span>
       </a>
       <nav class="main-nav">
@@ -66,35 +70,110 @@ function applyI18n() {
 
 function difficultyLabel(d) { return t("difficulty_" + d); }
 
-/* ---------- Program completion & diploma ---------- */
+/* ---------- Pass records (fənn keçid qeydləri) ---------- */
+const PASS_KEY = "ic_lh_passed"; // { subjectId: { method, score, date } }
 
+function getPassRecords() {
+  try { return JSON.parse(localStorage.getItem(PASS_KEY)) || {}; } catch (e) { return {}; }
+}
+function markSubjectPassed(subjectId, method, score) {
+  const rec = getPassRecords();
+  if (rec[subjectId]) return; // ilk keçid qeydə alınır
+  rec[subjectId] = { method, score, date: new Date().toISOString() };
+  localStorage.setItem(PASS_KEY, JSON.stringify(rec));
+}
+
+/* ---------- Struktur: semestr, kredit, ardıcıllıq ---------- */
+const SUBJECTS_PER_SEMESTER = 4; // müvəqqəti: 4 fənn = 1 semestr
+const HOURS_PER_CREDIT = 10;     // müvəqqəti: 1 kredit = 10 saat (ECTS standartı 25–30 saatdır, qərarı verəndə dəyişin)
+
+function isStubSubject(sid) {
+  const s = DB.subjects[sid];
+  return !s || s.stub || !s.tasks || !s.tasks.length;
+}
+function subjectCredits(sid) {
+  const s = DB.subjects[sid];
+  return s ? Math.max(1, Math.round(s.hours / HOURS_PER_CREDIT)) : 0;
+}
+function programCredits(program) {
+  return program.subjects.reduce((a, sid) => a + subjectCredits(sid), 0);
+}
+function getSemesters(program) {
+  const semesters = [];
+  for (let i = 0; i < program.subjects.length; i += SUBJECTS_PER_SEMESTER) {
+    const ids = program.subjects.slice(i, i + SUBJECTS_PER_SEMESTER);
+    semesters.push({
+      number: semesters.length + 1,
+      subjects: ids,
+      credits: ids.reduce((a, sid) => a + subjectCredits(sid), 0)
+    });
+  }
+  return semesters;
+}
+
+/* ---------- Tamamlama ---------- */
 function isSubjectComplete(subjectId) {
+  if (isStubSubject(subjectId)) return false;
+  if (getPassRecords()[subjectId]) return true;
   const s = DB.subjects[subjectId];
-  if (!s || s.stub || !s.tasks || !s.tasks.length) return false;
   const p = getProgress();
   const done = p[subjectId] ? Object.keys(p[subjectId]).length : 0;
   return done >= s.tasks.length;
 }
 
+// Hər fənnin statusu: 'done' | 'open' | 'locked' | 'soon'
+// Fənnlər ardıcıl açılır: əvvəlki tamamlanmayınca növbəti kilidli qalır.
+function getSubjectStatuses(program) {
+  const out = {};
+  let blocked = false;
+  program.subjects.forEach(sid => {
+    if (isStubSubject(sid)) { out[sid] = "soon"; blocked = true; return; }
+    if (isSubjectComplete(sid)) { out[sid] = "done"; return; }
+    out[sid] = blocked ? "locked" : "open";
+    blocked = true;
+  });
+  return out;
+}
+
 function programCompletion(program) {
-  const gradable = program.subjects.filter(sid => DB.subjects[sid] && !DB.subjects[sid].stub);
-  const done = gradable.filter(isSubjectComplete);
+  const total = program.subjects.length;
+  const doneIds = program.subjects.filter(isSubjectComplete);
   return {
-    total: gradable.length,
-    done: done.length,
-    percent: gradable.length ? Math.round((done.length / gradable.length) * 100) : 0,
-    complete: gradable.length > 0 && done.length === gradable.length
+    total,
+    done: doneIds.length,
+    percent: total ? Math.round((doneIds.length / total) * 100) : 0,
+    credits: programCredits(program),
+    earned: doneIds.reduce((a, sid) => a + subjectCredits(sid), 0),
+    complete: total > 0 && doneIds.length === total
   };
 }
 
-const DIPLOMA_KEY = "ic_lh_diplomas"; // { programId: certId } — quick lookup for "have I already got one"
-const CERT_REGISTRY_KEY = "icsh_certificates"; // { certId: { certId, verifyCode, programId, name, date, hours, level, status } }
+/* ---------- Sertifikat: unikal kod + yoxlama rəqəmi ---------- */
+const DIPLOMA_KEY = "ic_lh_diplomas";             // { programId: certId }
+const CERT_REGISTRY_KEY = "icsh_certificates";    // { certId: record }
+// 32 simvol; 0/O və 1/I çaşdırılmasın deyə çıxarılıb
+const CERT_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const CERT_RE = /^ICS-[A-Z0-9]{2,6}-\d{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]$/;
 
-function randCode(len) {
-  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function certRandom(n) {
+  const buf = new Uint32Array(n);
+  crypto.getRandomValues(buf);
   let out = "";
-  for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  for (const v of buf) out += CERT_ALPHABET[v % 32];
   return out;
+}
+function certCheckChar(text) {
+  let sum = 0;
+  for (let i = 0; i < text.length; i++) sum += text.charCodeAt(i) * (i + 1);
+  return CERT_ALPHABET[sum % 32];
+}
+function isValidCertCode(code) {
+  const c = String(code || "").trim().toUpperCase();
+  if (!CERT_RE.test(c)) return false;
+  return certCheckChar(c.slice(0, -1)) === c.slice(-1);
+}
+function normalizeCertCode(code) {
+  return String(code || "").trim().toUpperCase();
 }
 
 function getCertRegistry() {
@@ -104,25 +183,33 @@ function saveCertRegistry(reg) {
   localStorage.setItem(CERT_REGISTRY_KEY, JSON.stringify(reg));
 }
 
-function getDiplomaRecord(program) {
+function newCertCode(program) {
+  const short = program.code.split("-").pop();   // IC-LH-CPM → CPM
+  const year = new Date().getFullYear();
+  const reg = getCertRegistry();
+  let code;
+  do {
+    const body = `ICS-${short}-${year}-${certRandom(4)}-${certRandom(4)}-`;
+    code = body + certCheckChar(body);
+  } while (reg[code]);
+  return code;
+}
+
+function getCertificateRecord(program) {
   let links = {};
   try { links = JSON.parse(localStorage.getItem(DIPLOMA_KEY)) || {}; } catch (e) {}
   const reg = getCertRegistry();
+  if (links[program.id] && reg[links[program.id]]) return reg[links[program.id]];
 
-  if (links[program.id] && reg[links[program.id]]) {
-    return reg[links[program.id]];
-  }
-
-  const year = new Date().getFullYear();
-  const certId = `ICSH-${program.code.split('-').pop()}-${year}-${String(Math.floor(100000 + Math.random() * 900000))}`;
-  const verifyCode = `IC-VF-${randCode(4)}-${randCode(4)}`;
+  const certId = newCertCode(program);
   const record = {
-    certId, verifyCode,
+    certId,
     programId: program.id,
     programCode: program.code,
     name: "",
-    date: new Date().toISOString(), // locked at the moment of first completion
+    date: new Date().toISOString(), // tamamlanma anında kilidlənir
     hours: program.hours,
+    credits: programCredits(program),
     level: program.level,
     status: "ACTIVE"
   };
@@ -133,22 +220,14 @@ function getDiplomaRecord(program) {
   return record;
 }
 
-function saveDiplomaName(certId, name) {
+function saveCertificateName(certId, name) {
   const reg = getCertRegistry();
   if (reg[certId]) { reg[certId].name = name; saveCertRegistry(reg); }
 }
 
 function getCertById(certId) {
   const reg = getCertRegistry();
-  return reg[certId] || null;
-}
-
-function formatMonthYear(isoDate, lang) {
-  const d = new Date(isoDate);
-  const monthsAz = ["Yanvar","Fevral","Mart","Aprel","May","İyun","İyul","Avqust","Sentyabr","Oktyabr","Noyabr","Dekabr"];
-  const monthsEn = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const months = lang === "en" ? monthsEn : monthsAz;
-  return `${months[d.getMonth()]} ${d.getFullYear()}`;
+  return reg[normalizeCertCode(certId)] || null;
 }
 
 function formatFullDate(isoDate, lang) {
@@ -160,11 +239,11 @@ function formatFullDate(isoDate, lang) {
 }
 
 function buildLinkedInPost(program, cert, lang) {
-  const verifyUrl = `${location.origin}${location.pathname.replace(/certificate\.html.*$/, '')}verify.html?id=${cert.certId}`;
+  const verifyUrl = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}verify.html?id=${cert.certId}`;
   if (lang === 'en') {
-    return `I'm proud to share that I have successfully completed the ${program.title.en} professional learning program at IndustrCons Skills Hub.\n\nThroughout the program, I worked through subjects covering ${program.title.en.toLowerCase()} and practical project scenarios.\n\nCertificate ID: ${cert.certId}\nVerification: ${verifyUrl}\n\nI'm looking forward to applying these skills in real-world professional environments and continuing my learning journey.\n\n#IndustrCons #SkillsHub #Construction #ProfessionalDevelopment`;
+    return `I'm proud to share that I have completed the ${program.title.en} program at IndustrCons Skills Hub and received my completion certificate.\n\nCertificate ID: ${cert.certId}\nVerification: ${verifyUrl}\n\n#IndustrCons #SkillsHub #Construction #ProfessionalDevelopment`;
   }
-  return `Peşəkar inkişaf yolumda daha bir mərhələni tamamladığımı bölüşməkdən məmnunam.\n\nIndustrCons Skills Hub platformasında ${program.title.az} peşəkar təlim proqramını uğurla tamamladım.\n\nSertifikat ID: ${cert.certId}\nYoxlama: ${verifyUrl}\n\nYeni biliklərimi real peşəkar mühitdə tətbiq etməyi və inkişaf yolumu davam etdirməyi səbirsizliklə gözləyirəm.\n\n#IndustrCons #SkillsHub #İnşaat #PeşəkarİnkişafPlatforması`;
+  return `IndustrCons Skills Hub-da ${program.title.az} proqramını tamamladığımı və tamamlama sertifikatı aldığımı bölüşməkdən məmnunam.\n\nSertifikat kodu: ${cert.certId}\nYoxlama: ${verifyUrl}\n\n#IndustrCons #SkillsHub #İnşaat #PeşəkarİnkişafPlatforması`;
 }
 
 function initShell(active) {

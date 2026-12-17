@@ -289,3 +289,28 @@ footer .foot-brand { font-family: var(--serif); font-size: 1.05rem; }
 /* ---------- Utility ---------- */
 .muted { color: var(--steel); }
 .center { text-align: center; }
+
+/* ---------- v2: semestrlər, fənn statusları, sertifikat, yoxlama ---------- */
+.sem-block { border-top: 2px solid var(--ink); padding-top: 14px; }
+.sem-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.sem-num { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); }
+.sem-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--steel); }
+.sub-card.st-locked { opacity: 0.55; cursor: not-allowed; }
+.sub-card.st-locked:hover { transform: none; }
+.status-pill {
+  display: inline-block; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 3px 9px; border: 1px solid var(--line); margin-top: 10px;
+}
+.sp-done { color: #1F6F43; border-color: #1F6F43; background: #DDEEE2; }
+.sp-open { color: var(--steel); border-color: var(--steel); }
+.sp-locked { color: var(--steel); }
+.sp-soon { color: #A34E1D; border-color: #A34E1D; }
+.cert-logo { height: 44px; width: auto; display: block; }
+.v-input {
+  width: 100%; padding: 12px 14px; font-family: var(--mono); font-size: 1rem; letter-spacing: 0.04em;
+  text-transform: uppercase; border: 1px solid var(--graphite); background: var(--paper); margin: 8px 0 16px;
+}
+.v-label { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; color: var(--steel); letter-spacing: 0.05em; }
+
+/* ---------- logo ---------- */
+.brand-logo { height: 40px; width: auto; display: block; background: var(--paper); padding: 4px 8px; border-radius: 2px; }
