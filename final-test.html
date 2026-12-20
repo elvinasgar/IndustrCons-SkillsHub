@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yekun test — IndustrCons Skills Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header" class="site-header"></header>
+
+<div class="detail-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="#" id="back-link" data-i18n="back"></a></div>
+    <span class="pill" id="ft-code"></span>
+    <h1 data-i18n="prog_final_title"></h1>
+    <p class="tagline" id="ft-title"></p>
+  </div>
+</div>
+
+<section style="padding-top:32px;">
+  <div class="wrap">
+    <div id="locked-view" class="lock-box" style="display:none;">
+      <h3 data-i18n="prog_final_locked_title"></h3>
+      <p data-i18n="prog_final_locked_body"></p>
+      <a id="locked-link" class="btn btn-primary" href="#" data-i18n="subj_locked_btn"></a>
+    </div>
+
+    <div id="test-view" style="display:none;max-width:760px;margin:0 auto;">
+      <p class="muted" data-i18n="prog_final_rules"></p>
+      <div class="quiz-box" id="ft-box"></div>
+      <div id="after-pass" style="display:none;margin-top:28px;" class="lock-box">
+        <h3 data-i18n="prog_final_passed_title"></h3>
+        <p data-i18n="prog_final_passed_body"></p>
+        <a id="to-cert" class="btn btn-primary" href="#" data-i18n="cert_get"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.documentElement.lang = getLang();
+  initShell('programs');
+
+  const lang = getLang();
+  const pid = new URLSearchParams(location.search).get('program');
+  const prog = DB.programs.find(p => p.id === pid);
+  document.getElementById('back-link').href = prog ? `program.html?id=${prog.id}` : 'programs.html';
+
+  if (!prog) {
+    document.getElementById('locked-view').style.display = 'block';
+    document.getElementById('locked-link').href = 'programs.html';
+  } else {
+    document.title = `${prog.title[lang]} — ${t('prog_final_title')}`;
+    document.getElementById('ft-code').textContent = prog.code;
+    document.getElementById('ft-title').textContent = prog.title[lang];
+    const comp = programCompletion(prog);
+
+    if (!comp.subjectsDone) {
+      const firstOpen = prog.subjects.find(sid => !isSubjectComplete(sid));
+      document.getElementById('locked-view').style.display = 'block';
+      document.getElementById('locked-link').href = `subject.html?id=${firstOpen}`;
+    } else {
+      document.getElementById('test-view').style.display = 'block';
+      mountQuiz(document.getElementById('ft-box'), prog.finalTest, {
+        onScore: sc => {
+          setProgramFinal(prog.id, sc);
+          if (sc >= PASS_THRESHOLD) {
+            document.getElementById('after-pass').style.display = 'block';
+            document.getElementById('to-cert').href = `certificate.html?program=${prog.id}`;
+          }
+        }
+      });
+    }
+  }
+</script>
+</body>
+</html>

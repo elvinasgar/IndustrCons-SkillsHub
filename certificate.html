@@ -3,65 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sertifikat — IndustrCons Skills Hub</title>
+<title>Virtual Diploma Certificate — IndustrCons Skills Hub</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-  .cert-page { padding: 48px 0 80px; }
+  .cert-page { padding: 40px 0 80px; }
   .cert-poster {
     background: var(--paper); border: 3px solid var(--ink); position: relative;
-    padding: 56px 48px; max-width: 900px; margin: 0 auto;
+    padding: 52px 46px; max-width: 900px; margin: 0 auto;
   }
-  .cert-poster::before {
-    content: ""; position: absolute; inset: 12px; border: 1px solid var(--cyan); pointer-events: none;
-  }
+  .cert-poster::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--cyan); pointer-events: none; }
   .cert-inner { position: relative; text-align: center; }
-  .cert-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 6px; }
+  .cert-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 4px; }
+  .cert-logo { height: 52px; width: auto; display: block; }
   .cert-brand .mark { width: 26px; height: 26px; border: 2px solid var(--amber); position: relative; }
   .cert-brand .mark::before, .cert-brand .mark::after { content: ""; position: absolute; background: var(--amber); }
   .cert-brand .mark::before { top: 50%; left: 3px; right: 3px; height: 2px; transform: translateY(-50%); }
   .cert-brand .mark::after { left: 50%; top: 3px; bottom: 3px; width: 2px; transform: translateX(-50%); }
-  .cert-brand span.name { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; letter-spacing: 0.02em; }
-  .cert-tagline { font-family: var(--mono); font-size: 0.68rem; color: var(--steel); letter-spacing: 0.06em; margin-bottom: 24px; }
-  .cert-kicker { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
-  .cert-title { font-family: var(--serif); font-weight: 600; font-size: 2rem; margin: 0 0 30px; }
-  .cert-statement { color: var(--steel); font-size: 0.95rem; margin: 0 0 6px; }
+  .cert-tagline { font-family: var(--mono); font-size: 0.66rem; color: var(--steel); letter-spacing: 0.05em; margin-bottom: 26px; }
+  .bi { display: block; }
+  .bi .az { display: block; }
+  .bi .en { display: block; color: var(--steel); font-size: 0.82em; margin-top: 2px; }
+  .cert-kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: #1B7FA3; margin-bottom: 8px; }
+  .cert-title { font-family: var(--serif); font-weight: 600; font-size: 2rem; margin: 0 0 26px; }
+  .cert-title .en { font-size: 0.62em; font-weight: 400; }
+  .cert-statement { color: var(--steel); font-size: 0.95rem; margin: 0; }
   .cert-name {
-    font-family: var(--serif); font-size: 1.9rem; font-weight: 600; margin: 8px 0 20px;
-    padding-bottom: 10px; border-bottom: 2px solid var(--ink); display: inline-block; min-width: 60%;
+    font-family: var(--serif); font-size: 1.9rem; font-weight: 600; margin: 14px auto 18px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--ink); display: block; max-width: 80%; min-height: 2.4rem;
   }
-  .cert-program { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin: 6px 0 30px; color: var(--steel); }
+  .cert-program { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; margin: 8px 0 26px; color: var(--steel); }
   .cert-meta {
-    display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; margin-bottom: 26px;
+    display: flex; justify-content: center; gap: 26px; flex-wrap: wrap;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; margin-bottom: 24px;
   }
   .cert-meta div { text-align: center; }
-  .cert-meta .k { font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--steel); display: block; margin-bottom: 4px; }
-  .cert-meta .v { font-family: var(--mono); font-size: 0.88rem; color: var(--ink); }
-  .cert-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin: 30px 0 10px; text-align: left; flex-wrap: wrap; gap: 20px; }
+  .cert-meta .k { font-family: var(--mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--steel); display: block; margin-bottom: 4px; }
+  .cert-meta .v { font-family: var(--mono); font-size: 0.86rem; color: var(--ink); }
+  .cert-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin: 26px 0 10px; text-align: left; flex-wrap: wrap; gap: 20px; }
   .cert-sign-name { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.3rem; border-bottom: 1px solid var(--graphite); padding-bottom: 4px; margin-bottom: 4px; display: inline-block; }
   .cert-sign-role { font-size: 0.78rem; color: var(--steel); }
-  .cert-qr img { width: 96px; height: 96px; border: 1px solid var(--line); }
-  .cert-linkedin { font-family: var(--mono); font-size: 0.78rem; color: var(--steel); margin-bottom: 8px; }
-  .cert-verify-note { font-size: 0.76rem; color: var(--steel); max-width: 50ch; margin: 0 auto 4px; }
-  .cert-disclaimer { font-size: 0.7rem; color: var(--steel); max-width: 56ch; margin: 16px auto 0; opacity: 0.8; }
-  .cert-actions { text-align: center; margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cert-qr img { width: 92px; height: 92px; border: 1px solid var(--line); display: block; }
+  .cert-disclaimer { font-size: 0.7rem; color: var(--steel); max-width: 60ch; margin: 18px auto 0; line-height: 1.5; }
 
-  .name-gate { max-width: 480px; margin: 60px auto; text-align: center; }
+  .name-gate { max-width: 500px; margin: 60px auto; text-align: center; }
   .name-gate input {
     width: 100%; padding: 14px 16px; font-family: var(--serif); font-size: 1.2rem; text-align: center;
     border: 1px solid var(--graphite); margin: 18px 0; background: var(--paper);
   }
-  .share-box { max-width: 640px; margin: 40px auto 0; border: 1px solid var(--line); padding: 24px; }
-  .share-box h3 { font-family: var(--serif); margin: 0 0 8px; }
+  .cert-actions { text-align: center; margin: 28px auto 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 900px; }
+  .share-box { max-width: 900px; margin: 36px auto 0; border: 1px solid var(--line); padding: 26px; }
+  .share-box h3 { font-family: var(--serif); margin: 0 0 6px; }
   .share-box textarea {
-    width: 100%; min-height: 160px; font-family: var(--sans); font-size: 0.86rem; padding: 12px;
-    border: 1px solid var(--line); margin: 14px 0; resize: vertical;
+    width: 100%; min-height: 190px; font-family: var(--sans); font-size: 0.86rem; padding: 12px;
+    border: 1px solid var(--line); margin: 12px 0; resize: vertical; background: var(--paper);
   }
+  .share-tabs { display: flex; gap: 8px; margin-top: 8px; }
+  .share-tabs button { border: 1px solid var(--line); background: transparent; padding: 6px 14px; font-family: var(--mono); font-size: 0.74rem; cursor: pointer; }
+  .share-tabs button.on { background: var(--graphite); color: var(--paper); }
+  .share-steps { font-size: 0.9rem; color: var(--steel); margin: 0 0 14px; }
 
   @media print {
-    .site-header, .site-footer, .cert-actions, .breadcrumb-row, .share-box, .name-gate { display: none !important; }
+    .site-header, .site-footer, .cert-actions, .breadcrumb-row, .share-box, .name-gate, .no-print { display: none !important; }
     body { background: white; }
-    section.cert-page { padding: 0; }
+    .cert-page { padding: 0; }
     .cert-poster { border-width: 2px; box-shadow: none; }
   }
 </style>
@@ -72,15 +76,15 @@
 
 <section class="cert-page">
   <div class="wrap">
-    <div class="breadcrumb breadcrumb-row"><a href="#" id="back-link" data-i18n="dip_back_to_program"></a></div>
+    <div class="breadcrumb breadcrumb-row"><a href="#" id="back-link" data-i18n="back"></a></div>
 
-    <div id="locked-view" style="display:none;text-align:center;padding:60px 20px;">
-      <h1 style="font-family:var(--serif);font-size:1.6rem;margin-bottom:12px;" data-i18n="dip_locked_title"></h1>
-      <p class="muted" data-i18n="dip_locked_body"></p>
+    <div id="locked-view" class="lock-box" style="display:none;margin-top:40px;">
+      <h3 data-i18n="dip_locked_title"></h3>
+      <p data-i18n="dip_locked_body"></p>
     </div>
 
     <div id="name-gate" class="name-gate" style="display:none;">
-      <div class="cert-kicker" data-i18n="dip_kicker" style="text-align:center;"></div>
+      <div class="cert-kicker" id="gate-kicker"></div>
       <h1 style="font-family:var(--serif);font-size:1.5rem;" id="name-gate-title"></h1>
       <p class="muted" data-i18n="dip_name_prompt"></p>
       <input type="text" id="name-gate-input" maxlength="80">
@@ -92,19 +96,18 @@
       <div class="cert-poster">
         <div class="cert-inner">
           <div class="cert-brand">
-            <img class="cert-logo" src="assets/logo.png" alt="" data-i18n-alt="dip_logo_alt"
-                 onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <img class="cert-logo" src="assets/logo.png" alt="IndustrCons" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
             <span class="mark"></span>
-            <span class="name" id="cert-brand-text"></span>
           </div>
-          <div class="cert-tagline" id="cert-tagline"></div>
-          <div class="cert-kicker" data-i18n="dip_kicker"></div>
-          <h1 class="cert-title" id="cert-title"></h1>
+          <div class="cert-tagline bi"><span class="az">Virtual Peşəkar Təlim Proqramı</span><span class="en">Virtual Professional Training Programme</span></div>
 
-          <p class="cert-statement" id="cert-awarded-to"></p>
+          <div class="cert-kicker bi"><span class="az">Virtual Diplom Sertifikatı</span><span class="en">Virtual Diploma Certificate</span></div>
+          <h1 class="cert-title bi"><span class="az">Tamamlama Sertifikatı</span><span class="en">Certificate of Completion</span></h1>
+
+          <p class="cert-statement bi"><span class="az">Bu sənəd təsdiq edir ki,</span><span class="en">This certifies that</span></p>
           <div class="cert-name" id="cert-name"></div>
-          <p class="cert-statement" id="cert-awarded-for"></p>
-          <p class="cert-program" id="cert-program"></p>
+          <p class="cert-statement bi"><span class="az">aşağıdakı peşəkar təlim proqramını uğurla tamamlamışdır:</span><span class="en">has successfully completed the following professional training programme:</span></p>
+          <p class="cert-program bi" id="cert-program"></p>
 
           <div class="cert-meta">
             <div><span class="k" data-i18n="dip_cred_label"></span><span class="v" id="cert-id"></span></div>
@@ -116,26 +119,28 @@
 
           <div class="cert-sign-row">
             <div>
-              <div class="cert-sign-name" id="cert-founder-name"></div>
-              <div class="cert-sign-role" id="cert-founder-role"></div>
+              <div class="cert-sign-name">Elvin Asgarov</div>
+              <div class="cert-sign-role">Founder of IndustrCons</div>
             </div>
             <div class="cert-qr"><img id="cert-qr-img" alt="QR"></div>
           </div>
 
-          <div class="cert-linkedin">IndustrCons — linkedin.com/company/industrcons</div>
-          <p class="cert-verify-note" data-i18n="dip_verify_note"></p>
-          <p class="cert-disclaimer" data-i18n="dip_disclaimer"></p>
+          <p class="cert-disclaimer bi"><span class="az">Virtual Diplom Sertifikatı IndustrCons Skills Hub tərəfindən verilən qeyri-akkreditə olunmuş, şəxsi tamamlama sənədidir. Dövlət tərəfindən tanınmış diplom və ya akademik dərəcə deyil. Sertifikatın həqiqiliyini kod vasitəsilə yoxlaya bilərsiniz.</span><span class="en">The Virtual Diploma Certificate is a non-accredited, private completion record issued by IndustrCons Skills Hub. It is not a state-recognised diploma or academic degree. Authenticity can be checked with the certificate code.</span></p>
         </div>
       </div>
 
-      <div class="cert-actions">
+      <div class="cert-actions no-print">
         <button class="btn btn-primary" id="print-btn" data-i18n="dip_print"></button>
         <a class="btn btn-ghost" id="verify-btn" href="#" target="_blank" data-i18n="dip_verify_btn"></a>
       </div>
 
-      <div class="share-box">
+      <div class="share-box no-print">
         <h3 data-i18n="share_title"></h3>
-        <p class="muted" data-i18n="share_lead"></p>
+        <p class="share-steps" data-i18n="share_steps"></p>
+        <div class="share-tabs">
+          <button type="button" data-lang="az" class="on">AZ</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
         <textarea id="share-text" readonly></textarea>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="copy-post-btn" data-i18n="share_copy_btn"></button>
@@ -149,16 +154,16 @@
 <footer id="site-footer" class="site-footer"></footer>
 
 <script src="js/data.js"></script>
+<script src="js/content.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script>
   document.documentElement.lang = getLang();
   initShell('programs');
-  document.querySelectorAll('[data-i18n-alt]').forEach(el => el.alt = t(el.dataset.i18nAlt));
 
+  const lang = getLang();
   const params = new URLSearchParams(location.search);
   const prog = DB.programs.find(p => p.id === params.get('program'));
-  const lang = getLang();
   document.getElementById('back-link').href = prog ? `program.html?id=${prog.id}` : 'programs.html';
 
   if (!prog || !programCompletion(prog).complete) {
@@ -167,9 +172,10 @@
     const rec = getCertificateRecord(prog);
     if (!rec.name) {
       document.getElementById('name-gate').style.display = 'block';
-      document.getElementById('name-gate-title').textContent = t('dip_title_prefix');
+      document.getElementById('gate-kicker').textContent = 'Virtual Diploma Certificate';
+      document.getElementById('name-gate-title').textContent = lang === 'en' ? 'Enter your full name as it should appear' : 'Sertifikatda yazılacaq ad və soyadı daxil edin';
       const input = document.getElementById('name-gate-input');
-      input.placeholder = t('dip_name_placeholder');
+      input.placeholder = lang === 'en' ? 'Full name' : 'Ad Soyad';
       document.getElementById('name-gate-confirm').addEventListener('click', () => {
         const val = input.value.trim();
         if (!val) { input.focus(); return; }
@@ -183,38 +189,40 @@
 
   function renderCert(rec) {
     document.getElementById('cert-view').style.display = 'block';
-    document.getElementById('cert-brand-text').textContent = t('brand');
-    document.getElementById('cert-tagline').textContent = t('brand_tagline');
-    document.getElementById('cert-title').textContent = t('dip_title_prefix');
-    document.getElementById('cert-awarded-to').textContent = t('dip_awarded_to');
     document.getElementById('cert-name').textContent = rec.name;
-    document.getElementById('cert-awarded-for').textContent = t('dip_awarded_for');
-    document.getElementById('cert-program').textContent = prog.title[lang];
+    document.getElementById('cert-program').innerHTML = `<span class="az">${prog.title.az}</span><span class="en">${prog.title.en}</span>`;
     document.getElementById('cert-id').textContent = rec.certId;
-    document.getElementById('cert-date').textContent = formatFullDate(rec.date, lang);
+    document.getElementById('cert-date').innerHTML = `${formatFullDate(rec.date, 'az')}<br><span class="muted">${formatFullDate(rec.date, 'en')}</span>`;
     document.getElementById('cert-credits').textContent = rec.credits;
     document.getElementById('cert-hours').textContent = rec.hours;
     document.getElementById('cert-level').textContent = rec.level;
-    document.getElementById('cert-founder-name').textContent = t('dip_founder');
-    document.getElementById('cert-founder-role').textContent = t('dip_founder_title');
 
-    const verifyUrl = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}verify.html?id=${rec.certId}`;
+    const verifyUrl = verifyUrlFor(rec.certId);
     document.getElementById('cert-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(verifyUrl)}`;
     document.getElementById('verify-btn').href = verifyUrl;
     document.getElementById('print-btn').addEventListener('click', () => window.print());
 
-    const postText = buildLinkedInPost(prog, rec, lang);
-    document.getElementById('share-text').value = postText;
+    // Paylaşım mətni: AZ / EN keçidi
+    const post = buildSharePost(prog, rec);
+    const box = document.getElementById('share-text');
+    box.value = post.az;
+    document.querySelectorAll('.share-tabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.share-tabs button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      box.value = post[b.dataset.lang];
+    }));
     document.getElementById('copy-post-btn').addEventListener('click', () => {
-      navigator.clipboard.writeText(postText).then(() => {
+      navigator.clipboard.writeText(box.value).then(() => {
         const btn = document.getElementById('copy-post-btn');
         const old = btn.textContent;
         btn.textContent = t('share_copied');
         setTimeout(() => btn.textContent = old, 1600);
-      });
+      }).catch(() => box.select());
     });
-    document.getElementById('linkedin-open-btn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(verifyUrl)}`;
+    document.getElementById('linkedin-open-btn').href =
+      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(verifyUrl)}`;
   }
+
 </script>
 </body>
 </html>

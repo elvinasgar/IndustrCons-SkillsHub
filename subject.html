@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subject — IndustrCons Skills Hub</title>
+<title>Fənn — IndustrCons Skills Hub</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,69 +19,76 @@
     <div class="meta-row" id="s-meta"></div>
   </div>
 </div>
-<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
-<section>
+<section style="padding-top:28px;">
   <div class="wrap">
-    <div id="path-choice" style="display:none;max-width:760px;margin:0 auto;">
-      <div class="section-head center" style="margin:0 auto 28px;">
-        <h2 data-i18n="two_paths_title"></h2>
+
+    <!-- Status paneli -->
+    <div class="status-panel" id="status-panel"></div>
+
+    <!-- İki yol -->
+    <div class="paths">
+      <div class="path-card">
+        <span class="path-tag" data-i18n="subj_path_course"></span>
+        <p data-i18n="subj_path_course_desc"></p>
       </div>
-      <div class="card-grid" style="grid-template-columns:1fr 1fr;">
-        <div class="tb-card" style="cursor:pointer;" id="choose-learn">
-          <div class="tb-corner tl"></div><div class="tb-corner br"></div>
-          <h3 data-i18n="path_learn_title"></h3>
-          <p class="desc" data-i18n="path_learn_desc"></p>
-          <div class="tb-stamp"><div style="text-align:center;"><span class="btn btn-primary btn-block" data-i18n="path_learn_btn"></span></div></div>
-        </div>
-        <div class="tb-card" style="cursor:pointer;" id="choose-challenge">
-          <div class="tb-corner tl"></div><div class="tb-corner br"></div>
-          <h3 data-i18n="path_challenge_title"></h3>
-          <p class="desc" data-i18n="path_challenge_desc"></p>
-          <div class="tb-stamp"><div style="text-align:center;"><span class="btn btn-ghost btn-block" data-i18n="path_challenge_btn"></span></div></div>
-        </div>
+      <div class="path-card path-card--alt">
+        <span class="path-tag" data-i18n="subj_path_final"></span>
+        <p data-i18n="subj_path_final_desc"></p>
+        <a href="#final-section" class="btn btn-ghost" data-i18n="subj_go_final"></a>
       </div>
     </div>
 
-    <div id="challenge-view" class="stack" style="display:none;max-width:700px;margin:0 auto;"></div>
+    <!-- Kilidli görünüş -->
+    <div id="locked-box" class="lock-box" style="display:none;">
+      <h3 data-i18n="subj_locked_title"></h3>
+      <p data-i18n="subj_locked_body"></p>
+      <a id="locked-back" class="btn btn-primary" href="#" data-i18n="subj_locked_btn"></a>
+    </div>
 
-    <div id="full-content" class="stack" style="display:none;">
+    <div id="course-content" class="stack">
 
-      <div class="block">
-        <h2 data-i18n="why_title"></h2>
-        <p id="s-why"></p>
+      <div class="info-grid">
+        <div class="block"><h2 data-i18n="subj_why"></h2><p id="s-why"></p></div>
+        <div class="block"><h2 data-i18n="subj_outcomes"></h2><ul class="outcomes-list" id="s-outcomes"></ul></div>
+        <div class="block"><h2 data-i18n="subj_skills"></h2><div class="chips" id="s-skills"></div></div>
+        <div class="block"><h2 data-i18n="subj_apps"></h2><p id="s-apps"></p>
+          <p class="muted" style="margin-top:10px;"><strong data-i18n="subj_prereq"></strong> <span id="s-prereq"></span></p>
+        </div>
       </div>
 
       <div class="block">
-        <h2 data-i18n="outcomes_title"></h2>
-        <ul class="outcomes-list" id="s-outcomes"></ul>
-      </div>
-
-      <div class="block">
-        <h2 data-i18n="modules_title"></h2>
-        <ol class="module-list" id="s-modules"></ol>
-      </div>
-
-      <div class="block">
-        <h2 data-i18n="resources_title"></h2>
-        <div id="s-resources"></div>
+        <h2 data-i18n="lessons_title"></h2>
+        <p class="muted" data-i18n="lessons_intro"></p>
+        <div id="lessons" class="stack" style="margin-top:18px;"></div>
       </div>
 
       <div class="block">
         <h2 data-i18n="tasks_title"></h2>
-        <div id="s-tasks"></div>
+        <p class="muted" data-i18n="tasks_intro"></p>
+        <div class="tasks-toolbar">
+          <button class="btn btn-ghost" id="export-btn" data-i18n="task_export"></button>
+        </div>
+        <div id="tasks" class="stack" style="margin-top:18px;"></div>
       </div>
 
       <div class="block">
-        <h2 data-i18n="assessment_title"></h2>
-        <p id="s-assessment"></p>
-        <p class="muted" id="s-challenge" style="margin-top:10px;font-size:0.9rem;"></p>
+        <h2 data-i18n="quiz_title"></h2>
+        <p class="muted" data-i18n="quiz_desc"></p>
+        <div id="quiz-box" class="quiz-box"></div>
       </div>
-
     </div>
 
-    <div id="stub-content" style="display:none;">
-      <div class="coming-soon-box" data-i18n="coming_soon"></div>
+    <!-- Yekun test: həmişə açıqdır (fənni artıq bilənlər üçün) -->
+    <div class="block" id="final-section" style="margin-top:40px;">
+      <h2 data-i18n="final_title"></h2>
+      <p class="muted" data-i18n="final_desc"></p>
+      <div id="final-box" class="quiz-box"></div>
+    </div>
+
+    <div class="block" style="margin-top:40px;">
+      <h2 data-i18n="subj_resources"></h2>
+      <div id="s-resources" class="resource-list"></div>
     </div>
   </div>
 </section>
@@ -89,203 +96,150 @@
 <footer id="site-footer" class="site-footer"></footer>
 
 <script src="js/data.js"></script>
+<script src="js/content.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script>
   document.documentElement.lang = getLang();
   initShell('programs');
 
-  const params = new URLSearchParams(location.search);
-  const sid = params.get('id');
-  const s = DB.subjects[sid];
   const lang = getLang();
+  const sid = new URLSearchParams(location.search).get('id');
+  const s = DB.subjects[sid];
+  const program = DB.programs.find(p => p.published && p.subjects.includes(sid)) || DB.programs.find(p => p.subjects.includes(sid));
 
-  const parentProgram = DB.programs.find(p => p.subjects.includes(sid));
-  document.getElementById('p-back').href = parentProgram ? `program.html?id=${parentProgram.id}` : 'programs.html';
-
-  document.getElementById('s-code').textContent = s.code;
-  document.getElementById('s-title').textContent = s.title[lang];
-  document.getElementById('s-desc').textContent = (s.description && s.description[lang]) || '';
-  document.getElementById('s-meta').innerHTML = `
-    <span><b>${s.hours}</b>${t('program_hours')}</span>
-    <span><b>${difficultyLabel(s.difficulty)}</b>Level</span>`;
-
-  if (s.stub) {
-    document.getElementById('stub-content').style.display = 'block';
+  if (!s || !program) {
+    document.querySelector('.wrap').innerHTML = `<p class="muted">${t('subj_not_found')}</p>`;
   } else {
-    const alreadyComplete = isSubjectComplete(sid);
-
-    function showLearnView() {
-      document.getElementById('path-choice').style.display = 'none';
-      document.getElementById('challenge-view').style.display = 'none';
-      document.getElementById('full-content').style.display = 'flex';
-    }
-
-    function showChallengeView() {
-      document.getElementById('path-choice').style.display = 'none';
-      document.getElementById('full-content').style.display = 'none';
-      const cv = document.getElementById('challenge-view');
-      cv.style.display = 'flex';
-      cv.innerHTML = s.tasks.map((task, i) => {
-        const c = task.check;
-        const widget = c.type === 'mc'
-          ? c.options[lang].map((opt, oi) => `
-              <label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:0.92rem;cursor:pointer;">
-                <input type="radio" name="ch-${task.id}" value="${oi}"><span>${opt}</span>
-              </label>`).join('')
-          : `<input type="text" class="ch-text-input" data-task="${task.id}" placeholder="${t('check_placeholder')}" style="width:100%;padding:10px 12px;border:1px solid var(--line);font-family:var(--sans);">`;
-        return `
-          <div class="block">
-            <h2>${i+1}. ${task.check.question[lang]}</h2>
-            <div class="challenge-q" data-task="${task.id}">${widget}</div>
-          </div>`;
-      }).join('') + `
-        <div style="text-align:center;">
-          <button class="btn btn-primary" id="challenge-submit-btn">${t('challenge_submit')}</button>
-          <div id="challenge-result" style="margin-top:20px;"></div>
-        </div>`;
-
-      document.getElementById('challenge-submit-btn').addEventListener('click', () => {
-        let correct = 0;
-        s.tasks.forEach(task => {
-          const c = task.check;
-          let ok = false;
-          if (c.type === 'mc') {
-            const picked = document.querySelector(`input[name="ch-${task.id}"]:checked`);
-            ok = picked && parseInt(picked.value, 10) === c.correct;
-          } else {
-            const input = document.querySelector(`.ch-text-input[data-task="${task.id}"]`);
-            const val = (input.value || '').trim().toLowerCase();
-            ok = c.answers.some(a => a.toLowerCase() === val);
-          }
-          if (ok) { correct++; setTaskDone(sid, task.id, true); }
-        });
-        const pct = Math.round((correct / s.tasks.length) * 100);
-        const pass = pct >= 70;
-        if (pass) markSubjectPassed(sid, 'challenge', pct);
-        const resultEl = document.getElementById('challenge-result');
-        resultEl.innerHTML = `
-          <p style="font-family:var(--mono);font-size:1.4rem;color:${pass ? 'var(--cyan)' : 'var(--amber)'};font-weight:600;">${t('challenge_score_label')}: ${pct}%</p>
-          <p>${pass ? t('challenge_pass') : t('challenge_fail')}</p>
-          ${!pass ? `<button class="btn btn-ghost" id="back-to-learn-btn">${t('challenge_back_to_learn')}</button>` : ''}`;
-        if (!pass) {
-          document.getElementById('back-to-learn-btn').addEventListener('click', showLearnView);
-        }
-      });
-    }
-
-    if (alreadyComplete) {
-      showLearnView();
-    } else {
-      document.getElementById('path-choice').style.display = 'block';
-      document.getElementById('choose-learn').addEventListener('click', showLearnView);
-      document.getElementById('choose-challenge').addEventListener('click', showChallengeView);
-    }
-
+    // Başlıq və məlumat
+    document.title = `${s.title[lang]} — IndustrCons Skills Hub`;
+    document.getElementById('s-code').textContent = s.code;
+    document.getElementById('s-title').textContent = s.title[lang];
+    document.getElementById('s-desc').textContent = s.description[lang];
+    document.getElementById('s-meta').innerHTML = `
+      <span><b>${s.hours}</b>${t('program_hours')}</span>
+      <span><b>${subjectCredits(sid)}</b>${t('credits_label')}</span>
+      <span><b>${s.lessons.length}</b>${t('subj_lessons_count')}</span>
+      <span><b>${s.tasks.length}</b>${t('subj_tasks_count')}</span>
+      <span><b>${s.difficulty}</b></span>`;
+    document.getElementById('p-back').href = `program.html?id=${program.id}`;
     document.getElementById('s-why').textContent = s.why[lang];
+    document.getElementById('s-apps').textContent = s.applications[lang];
+    document.getElementById('s-prereq').textContent = s.prerequisites[lang];
+    document.getElementById('s-outcomes').innerHTML = s.outcomes[lang].map(o => `<li>${o}</li>`).join('');
+    document.getElementById('s-skills').innerHTML = s.skills[lang].map(k => `<span class="chip">${k}</span>`).join('');
+    document.getElementById('s-resources').innerHTML = s.resources.map(r => `
+      <div class="resource-card">
+        <span class="k">${r.type[lang]}</span>
+        <h4>${r.title}</h4>
+        <p class="muted">${r.org}</p>
+        <p>${r.why[lang]}</p>
+      </div>`).join('');
 
-    const oc = document.getElementById('s-outcomes');
-    s.outcomes[lang].forEach(o => { const li = document.createElement('li'); li.textContent = o; oc.appendChild(li); });
+    // Kilid
+    const statuses = getSubjectStatuses(program);
+    const locked = statuses[sid] === 'locked';
+    const prevIdx = program.subjects.indexOf(sid) - 1;
+    if (locked) {
+      document.getElementById('course-content').style.display = 'none';
+      document.getElementById('locked-box').style.display = 'block';
+      const prevId = program.subjects[prevIdx];
+      document.getElementById('locked-back').href = `subject.html?id=${prevId}`;
+    }
 
-    const mod = document.getElementById('s-modules');
-    s.modules[lang].forEach(m => { const li = document.createElement('li'); li.textContent = m; mod.appendChild(li); });
+    // Status paneli
+    function renderStatus() {
+      const st = courseStatus(sid);
+      const pass = isSubjectComplete(sid);
+      const bar = (n, total) => total ? Math.round((n / total) * 100) : 0;
+      document.getElementById('status-panel').innerHTML = `
+        <div class="status-head">
+          <span class="status-pill sp-${pass ? 'done' : (locked ? 'locked' : 'open')}">${pass ? t('status_done') : (locked ? t('status_locked') : t('status_open'))}</span>
+          <span class="muted">${t('subj_progress_title')}</span>
+        </div>
+        <div class="prog-row"><span>${t('subj_lessons_label')} ${st.lessonsDone}/${st.lessonsTotal}</span><div class="bar"><i style="width:${bar(st.lessonsDone, st.lessonsTotal)}%"></i></div></div>
+        <div class="prog-row"><span>${t('subj_tasks_label')} ${st.tasksDone}/${st.tasksTotal}</span><div class="bar"><i style="width:${bar(st.tasksDone, st.tasksTotal)}%"></i></div></div>
+        <div class="prog-row"><span>${t('subj_quiz_label')} ${st.quiz === null ? '—' : st.quiz + '%'}</span><div class="bar"><i style="width:${st.quiz || 0}%"></i></div></div>
+        <div class="prog-row"><span>${t('subj_final_label')} ${st.final === null ? '—' : st.final + '%'}</span><div class="bar"><i style="width:${st.final || 0}%"></i></div></div>
+        <p class="muted small">${t('subj_rules')}</p>`;
+    }
 
-    const res = document.getElementById('s-resources');
-    s.resources.forEach(r => {
-      const div = document.createElement('div');
-      div.className = 'resource-card';
-      div.innerHTML = `
-        <div class="r-title">${r.title}</div>
-        <div class="r-org">${r.org} — ${r.type[lang]}</div>
-        <div class="r-why">${r.why[lang]}</div>`;
-      res.appendChild(div);
+    // Dərslər
+    const lessonsEl = document.getElementById('lessons');
+    s.lessons.forEach((l, i) => {
+      const done = !!getLessonsDone(sid)[l.id];
+      const card = document.createElement('div');
+      card.className = 'lesson-card';
+      card.innerHTML = `
+        <div class="lesson-head"><span class="sem-num">${i + 1}</span><h3>${l.title[lang]}</h3></div>
+        ${l.body[lang].map(p => `<p>${p}</p>`).join('')}
+        <div class="lesson-points"><h4>${t('lesson_points_label')}</h4><ul>${l.points[lang].map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div class="lesson-video"><span class="k">${t('lesson_video_label')}</span> ${l.video[lang]}</div>
+        <label class="lesson-done"><input type="checkbox" ${done ? 'checked' : ''}> <span>${done ? t('lesson_done') : t('lesson_mark')}</span></label>`;
+      const cb = card.querySelector('input');
+      cb.addEventListener('change', () => {
+        setLessonDone(sid, l.id, cb.checked);
+        card.querySelector('.lesson-done span').textContent = cb.checked ? t('lesson_done') : t('lesson_mark');
+        renderStatus();
+      });
+      lessonsEl.appendChild(card);
     });
 
-    const tasksEl = document.getElementById('s-tasks');
-    s.tasks.forEach(task => {
+    // Tapşırıqlar
+    const tasksEl = document.getElementById('tasks');
+    s.tasks.forEach((task, i) => {
       const card = document.createElement('div');
       card.className = 'task-card';
-      const done = isTaskDone(sid, task.id);
-
-      let checkHtml = '';
-      if (task.check.type === 'mc') {
-        checkHtml = task.check.options[lang].map((opt, i) => `
-          <label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:0.92rem;cursor:pointer;">
-            <input type="radio" name="check-${task.id}" value="${i}" ${done ? 'disabled' : ''}>
-            <span>${opt}</span>
-          </label>`).join('');
-      } else {
-        checkHtml = `<input type="text" class="check-text-input" placeholder="${t('check_placeholder')}" ${done ? 'disabled' : ''} style="width:100%;padding:10px 12px;border:1px solid var(--line);font-family:var(--sans);font-size:0.92rem;">`;
-      }
-
+      const saved = getAnswer(sid, task.id);
       card.innerHTML = `
-        <div class="task-head">
-          <h3>${task.title[lang]}</h3>
-          <span class="task-diff">${difficultyLabel(task.difficulty)}</span>
+        <div class="task-head"><span class="sem-num">${i + 1}</span><h3>${task.title[lang]}</h3></div>
+        <p class="task-role"><span class="k">${t('task_role')}</span> ${task.role[lang]}</p>
+        <p>${task.scenario[lang]}</p>
+        ${task.mentor ? `<details class="mentor"><summary>${t('task_mentor')}</summary><p>${task.mentor[lang]}</p></details>` : ''}
+        <div class="task-grid">
+          <div><h4>${t('task_instructions')}</h4><p>${task.instructions[lang]}</p></div>
+          <div><h4>${t('task_criteria')}</h4><ul>${task.criteria[lang].map(c => `<li>${c}</li>`).join('')}</ul>
+            <p class="muted small">${t('task_format')}: ${task.format[lang]} · ${t('task_time')}: ${task.time[lang]}</p></div>
         </div>
-        <div class="task-body">
-          <div class="task-field"><span class="lbl">${t('scenario_label')}</span><p>${task.role[lang]} ${task.scenario[lang]}</p></div>
-          <div class="task-field"><span class="lbl">${t('mentor_label')}</span><div class="mentor-box">${task.mentor[lang]}</div></div>
-          <div class="task-field"><span class="lbl">${t('instructions_label')}</span><p>${task.instructions[lang]}</p></div>
-          <div class="task-field"><span class="lbl">${t('criteria_label')}</span><ul class="crit-list">${task.criteria[lang].map(c=>`<li>${c}</li>`).join('')}</ul></div>
-          <div class="task-field" style="border-top:1px dashed var(--line);padding-top:14px;">
-            <span class="lbl">${t('check_label')}</span>
-            <p style="font-weight:600;margin-bottom:10px;">${task.check.question[lang]}</p>
-            <div class="check-widget" data-task="${task.id}">${checkHtml}</div>
-            ${!done ? `<button class="mark-btn check-submit-btn" data-task="${task.id}" style="margin-top:8px;">${t('check_submit')}</button>` : ''}
-            <div class="check-feedback" data-task="${task.id}" style="margin-top:8px;font-size:0.88rem;${done ? 'color:var(--cyan);font-weight:600;' : ''}">${done ? t('check_correct') : ''}</div>
-          </div>
-        </div>
-        <div class="task-foot">
-          <span>${t('format_label')}: ${task.format[lang]} · ${t('time_label')}: ${task.time[lang]}</span>
-          <span class="task-diff" style="color:${done ? 'var(--cyan)' : 'var(--steel)'};">${done ? t('marked_done') : t('task_locked_note')}</span>
-        </div>`;
+        <label class="task-answer-label">${t('task_answer_label')}</label>
+        <textarea class="answer-box" rows="6" placeholder="${t('task_answer_placeholder')}">${saved}</textarea>
+        <div class="answer-meta"><span class="count"></span><span class="save-state"></span></div>`;
+      const ta = card.querySelector('textarea');
+      const count = card.querySelector('.count');
+      const state = card.querySelector('.save-state');
+      const updateCount = () => {
+        const n = answerCountText(ta.value);
+        count.textContent = `${n} ${t('task_chars')} ${n >= MIN_ANSWER_CHARS ? '✓' : '(min ' + MIN_ANSWER_CHARS + ')'}`;
+      };
+      updateCount();
+      let timer = null;
+      ta.addEventListener('input', () => {
+        updateCount();
+        state.textContent = t('task_saving');
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          setAnswer(sid, task.id, ta.value);
+          state.textContent = t('task_saved');
+          renderStatus();
+        }, 400);
+      });
       tasksEl.appendChild(card);
     });
-
-    document.getElementById('s-assessment').textContent = s.assessment[lang];
-    document.getElementById('s-challenge').textContent = s.challengeExam[lang];
-
-    function refreshProgress() {
-      const pct = subjectCompletion(sid, s.tasks.length);
-      document.getElementById('progress-fill').style.width = pct + '%';
-    }
-
-    document.querySelectorAll('.check-submit-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const taskId = btn.dataset.task;
-        const task = s.tasks.find(x => x.id === taskId);
-        const feedback = document.querySelector(`.check-feedback[data-task="${taskId}"]`);
-        let correct = false;
-
-        if (task.check.type === 'mc') {
-          const picked = document.querySelector(`input[name="check-${taskId}"]:checked`);
-          if (!picked) { feedback.style.color = 'var(--amber)'; feedback.textContent = t('check_pick'); return; }
-          correct = parseInt(picked.value, 10) === task.check.correct;
-        } else {
-          const input = document.querySelector(`.check-widget[data-task="${taskId}"] .check-text-input`);
-          const val = (input.value || '').trim().toLowerCase();
-          correct = task.check.answers.some(a => a.toLowerCase() === val);
-        }
-
-        if (correct) {
-          setTaskDone(sid, taskId, true);
-          feedback.style.color = 'var(--cyan)'; feedback.style.fontWeight = '600';
-          feedback.textContent = t('check_correct');
-          document.querySelectorAll(`.check-widget[data-task="${taskId}"] input`).forEach(el => el.disabled = true);
-          btn.remove();
-          const footStatus = btn.closest('.task-card').querySelector('.task-foot span:last-child');
-          footStatus.style.color = 'var(--cyan)';
-          footStatus.textContent = t('marked_done');
-          refreshProgress();
-        } else {
-          feedback.style.color = 'var(--amber)'; feedback.style.fontWeight = '600';
-          feedback.textContent = t('check_wrong');
-        }
-      });
+    document.getElementById('export-btn').addEventListener('click', () => {
+      downloadText(`${s.code}-answers.txt`, buildAnswersText(sid));
     });
 
-    refreshProgress();
+    // Fənn testi (dərs yolu)
+    mountQuiz(document.getElementById('quiz-box'), s.quiz, {
+      onScore: sc => { setQuizScore(sid, 'quiz', sc); renderStatus(); }
+    });
+
+    // Yekun test (challenge)
+    mountQuiz(document.getElementById('final-box'), s.finalTest, {
+      onScore: sc => { setQuizScore(sid, 'final', sc); renderStatus(); }
+    });
+
+    renderStatus();
   }
 </script>
 </body>

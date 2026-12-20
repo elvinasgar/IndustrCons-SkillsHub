@@ -53,6 +53,7 @@
 <footer id="site-footer" class="site-footer"></footer>
 
 <script src="js/data.js"></script>
+<script src="js/content.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script>
@@ -60,8 +61,8 @@
   initShell('home');
 
   const grid = document.getElementById('program-cards');
-  const starterIds = ['cpm', 'qaqc', 'cost'];
-  DB.programs.filter(p => starterIds.includes(p.id)).forEach(p => {
+  const starterIds = ['cpm', 'qaqc'];
+  publishedPrograms().filter(p => starterIds.includes(p.id)).forEach(p => {
     const a = document.createElement('a');
     a.className = 'tb-card';
     a.href = `program.html?id=${p.id}`;
@@ -79,8 +80,8 @@
   });
   const seeAll = document.getElementById('see-all-link');
   seeAll.textContent = getLang() === 'en'
-    ? `See all ${DB.programs.length} programs`
-    : `Bütün ${DB.programs.length} proqrama bax`;
+    ? `See all ${publishedPrograms().length} programs`
+    : `Bütün ${publishedPrograms().length} proqrama bax`;
 </script>
 </body>
 </html>

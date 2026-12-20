@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Program — IndustrCons Skills Hub</title>
+<title>Proqram — IndustrCons Skills Hub</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,42 +17,43 @@
     <h1 id="p-title"></h1>
     <p class="tagline" id="p-desc"></p>
     <div class="meta-row" id="p-meta"></div>
-    <div id="diploma-cta" style="margin-top:26px;"></div>
   </div>
 </div>
 <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+
+    <!-- Proqram yekun testi və sertifikat -->
+    <div class="final-card" id="final-card"></div>
+
+    <div class="section-head" style="margin-top:44px;">
       <h2 data-i18n="subjects_title"></h2>
       <p data-i18n="structure_note"></p>
     </div>
     <div id="semesters" class="stack"></div>
-  </div>
-</section>
 
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="section-head">
+    <div class="block" style="margin-top:48px;">
       <h2 data-i18n="roles_title"></h2>
+      <div class="role-list" id="role-list"></div>
     </div>
-    <div class="role-list" id="role-list"></div>
   </div>
 </section>
 
 <footer id="site-footer" class="site-footer"></footer>
 
 <script src="js/data.js"></script>
+<script src="js/content.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script>
   document.documentElement.lang = getLang();
   initShell('programs');
 
-  const params = new URLSearchParams(location.search);
-  const prog = DB.programs.find(p => p.id === params.get('id')) || DB.programs[0];
   const lang = getLang();
+  const params = new URLSearchParams(location.search);
+  const prog = DB.programs.find(p => p.id === params.get('id')) || publishedPrograms()[0];
+  document.title = `${prog.title[lang]} — IndustrCons Skills Hub`;
 
   document.getElementById('p-code').textContent = prog.code;
   document.getElementById('p-title').textContent = prog.title[lang];
@@ -61,9 +62,9 @@
     <span><b>${prog.hours}</b>${t('program_hours')}</span>
     <span><b>${programCredits(prog)}</b>${t('credits_label')}</span>
     <span><b>${prog.subjects.length}</b>${t('program_subjects')}</span>
-    <span><b>${prog.level}</b>Level</span>`;
+    <span><b>${prog.level}</b></span>`;
 
-  // Semestrlər və fənn statusları
+  // Semestrlər və fənnlər
   const statuses = getSubjectStatuses(prog);
   const wrap = document.getElementById('semesters');
   getSemesters(prog).forEach(sem => {
@@ -73,11 +74,10 @@
     block.innerHTML = `
       <div class="sem-head">
         <span class="sem-num">${t('sem_label')} ${sem.number}</span>
-        <span class="sem-meta">${sem.credits} ${t('credits_label')} · ${sem.subjects.length} ${t('program_subjects')} · ${doneCount}/${sem.subjects.length}</span>
+        <span class="sem-meta">${sem.credits} ${t('credits_label')} · ${doneCount}/${sem.subjects.length}</span>
       </div>
       <div class="subject-grid"></div>`;
     const grid = block.querySelector('.subject-grid');
-
     sem.subjects.forEach(sid => {
       const s = DB.subjects[sid];
       const st = statuses[sid];
@@ -87,11 +87,11 @@
       if (!locked) el.href = `subject.html?id=${sid}`;
       el.innerHTML = `
         <div class="tb-corner tl"></div><div class="tb-corner br"></div>
-        <div class="tb-code">${s ? s.code : sid}</div>
-        <h3>${s ? s.title[lang] : sid}</h3>
-        <p class="desc">${(s && s.description && s.description[lang]) || (s ? t('coming_soon') : '')}</p>
+        <div class="tb-code">${s.code}</div>
+        <h3>${s.title[lang]}</h3>
+        <p class="desc">${s.description[lang]}</p>
         <div class="tb-stamp">
-          <div><span class="k">${t('program_hours')}</span>${s ? s.hours : '—'}</div>
+          <div><span class="k">${t('program_hours')}</span>${s.hours}</div>
           <div><span class="k">${t('credits_label')}</span>${subjectCredits(sid)}</div>
         </div>
         <span class="status-pill sp-${st}">${t('status_' + st)}</span>
@@ -101,22 +101,27 @@
     wrap.appendChild(block);
   });
 
-  const roles = document.getElementById('role-list');
-  prog.roles.forEach(r => {
-    const span = document.createElement('span');
-    span.textContent = r;
-    roles.appendChild(span);
-  });
+  document.getElementById('role-list').innerHTML = prog.roles.map(r => `<span>${r}</span>`).join('');
 
-  // İrəliləyiş və sertifikat
+  // Yekun test kartı
   const comp = programCompletion(prog);
   document.getElementById('prog-fill').style.width = comp.percent + '%';
-  const cta = document.getElementById('diploma-cta');
+  const card = document.getElementById('final-card');
+  let action = '';
   if (comp.complete) {
-    cta.innerHTML = `<a class="btn btn-primary" href="certificate.html?program=${prog.id}">${t('get_diploma')}</a>`;
+    action = `<a class="btn btn-primary" href="certificate.html?program=${prog.id}">${t('cert_get')}</a>`;
+  } else if (comp.subjectsDone) {
+    action = `<a class="btn btn-primary" href="final-test.html?program=${prog.id}">${t('prog_final_start')}</a>`;
   } else {
-    cta.innerHTML = `<span class="pill">${comp.done}/${comp.total} ${t('subjects_done_count')} · ${comp.earned}/${comp.credits} ${t('credits_label')}</span>`;
+    action = `<span class="btn btn-ghost is-disabled">${t('prog_final_locked')}</span>`;
   }
+  card.innerHTML = `
+    <div>
+      <span class="k">${t('prog_final_title')}</span>
+      <h3>${t('prog_final_desc')}</h3>
+      <p class="muted small">${comp.done}/${comp.total} ${t('subjects_done_count')} · ${comp.earned}/${comp.credits} ${t('credits_label')}${comp.finalScore !== null ? ` · ${t('prog_final_best')}: ${comp.finalScore}%` : ''}</p>
+    </div>
+    <div>${action}</div>`;
 </script>
 </body>
 </html>
