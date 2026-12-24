@@ -489,3 +489,22 @@ Object.assign(I18N.en, {
   share_open_btn: "Open in LinkedIn",
   share_copied: "Copied ✓"
 });
+
+Object.assign(I18N.az, {
+  next_title: "Fənn tamamlandı",
+  next_text: "Növbəti fənn açıldı. Davam etmək üçün keçin.",
+  next_btn: "Növbəti fənnə keç",
+  next_back: "İxtisasa qayıt",
+  next_last_title: "Bütün fənnlər tamamlandı",
+  next_last_text: "İndi ixtisasın yekun testini keçə və sertifikat ala bilərsiniz.",
+  next_last_btn: "İxtisasın yekun testinə keç"
+});
+Object.assign(I18N.en, {
+  next_title: "Subject completed",
+  next_text: "The next subject is now open. Continue when you are ready.",
+  next_btn: "Go to next subject",
+  next_back: "Back to programme",
+  next_last_title: "All subjects completed",
+  next_last_text: "You can now take the programme final test and receive your certificate.",
+  next_last_btn: "Go to programme final test"
+});

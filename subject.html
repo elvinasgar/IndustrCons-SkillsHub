@@ -25,6 +25,7 @@
 
     <!-- Status paneli -->
     <div class="status-panel" id="status-panel"></div>
+    <div id="next-box" class="next-box" style="display:none;"></div>
 
     <!-- İki yol -->
     <div class="paths">
@@ -162,6 +163,20 @@
         <div class="prog-row"><span>${t('subj_quiz_label')} ${st.quiz === null ? '—' : st.quiz + '%'}</span><div class="bar"><i style="width:${st.quiz || 0}%"></i></div></div>
         <div class="prog-row"><span>${t('subj_final_label')} ${st.final === null ? '—' : st.final + '%'}</span><div class="bar"><i style="width:${st.final || 0}%"></i></div></div>
         <p class="muted small">${t('subj_rules')}</p>`;
+      renderNext(pass);
+    }
+
+    // Keçiddən sonra növbəti fənnə keçid
+    function renderNext(pass) {
+      const box = document.getElementById('next-box');
+      if (!pass) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      const idx = program.subjects.indexOf(sid);
+      const nextId = program.subjects[idx + 1];
+      const progUrl = 'program.html?id=' + program.id;
+      box.style.display = 'block';
+      box.innerHTML = nextId
+        ? `<h3>${t('next_title')}</h3><p class="muted">${t('next_text')}</p><a class="btn btn-primary" href="subject.html?id=${nextId}">${t('next_btn')} →</a> <a class="btn" href="${progUrl}">${t('next_back')}</a>`
+        : `<h3>${t('next_last_title')}</h3><p class="muted">${t('next_last_text')}</p><a class="btn btn-primary" href="${progUrl}">${t('next_last_btn')} →</a>`;
     }
 
     // Dərslər

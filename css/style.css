@@ -375,3 +375,8 @@ footer .foot-brand { font-family: var(--serif); font-size: 1.05rem; }
 .final-card h3 { margin: 6px 0 4px; font-family: var(--serif); font-size: 1.25rem; }
 .final-card .k { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); }
 .sp-done { color: #1F6F43; border-color: #1F6F43; background: #DDEEE2; }
+
+/* Növbəti fənn keçidi */
+.next-box { border: 1px solid var(--cyan); padding: 22px 26px; margin: 18px 0; background: var(--paper); }
+.next-box h3 { font-family: var(--serif); margin: 0 0 6px; }
+.next-box .btn { margin-top: 12px; }
