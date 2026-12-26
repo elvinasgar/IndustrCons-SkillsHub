@@ -13,6 +13,10 @@
     padding: 52px 46px; max-width: 900px; margin: 0 auto;
   }
   .cert-poster::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--cyan); pointer-events: none; }
+  .cert-poster, .cert-poster * { color: #0E1A2B; }
+  .cert-poster .cert-tagline, .cert-poster .cert-statement, .cert-poster .cert-program, .cert-poster .cert-meta .k,
+  .cert-poster .cert-sign-role, .cert-poster .cert-disclaimer, .cert-poster .cert-disclaimer * { color: #4A5568; }
+  .cert-poster .cert-kicker { color: #1B7FA3; }
   .cert-inner { position: relative; text-align: center; }
   .cert-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 4px; }
   .cert-logo { height: 52px; width: auto; display: block; }
@@ -63,11 +67,26 @@
   .share-tabs button.on { background: var(--graphite); color: var(--paper); }
   .share-steps { font-size: 0.9rem; color: var(--steel); margin: 0 0 14px; }
 
+  .li-box { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .li-box h4 { font-family: var(--serif); margin: 0 0 8px; font-size: 1.05rem; }
+  .li-steps { margin: 0 0 12px; padding-left: 20px; font-size: 0.88rem; color: var(--steel); }
+  .li-steps li { margin-bottom: 4px; }
+
+  @page { size: A4; margin: 10mm; }
   @media print {
     .site-header, .site-footer, .cert-actions, .breadcrumb-row, .share-box, .name-gate, .no-print { display: none !important; }
-    body { background: white; }
-    .cert-page { padding: 0; }
-    .cert-poster { border-width: 2px; box-shadow: none; }
+    html, body { background: white !important; }
+    .cert-page { padding: 0 !important; }
+    .wrap { padding: 0 !important; max-width: none !important; }
+    .cert-poster { border-width: 2px; box-shadow: none; max-width: none; width: 100%; padding: 30px 34px; margin: 0; break-inside: avoid; page-break-inside: avoid; }
+    .cert-poster .cert-title { font-size: 1.6rem; margin-bottom: 16px; }
+    .cert-poster .cert-name { font-size: 1.6rem; margin: 10px auto 12px; }
+    .cert-poster .cert-program { font-size: 1.1rem; margin: 6px 0 16px; }
+    .cert-poster .cert-meta { padding: 12px 0; margin-bottom: 14px; }
+    .cert-poster .cert-sign-row { margin: 14px 0 6px; }
+    .cert-poster .cert-qr img { width: 70px; height: 70px; }
+    .cert-poster .cert-disclaimer { margin-top: 12px; font-size: 0.62rem; }
+    .cert-poster .cert-tagline { margin-bottom: 14px; }
   }
 </style>
 </head>
@@ -147,6 +166,18 @@
           <button class="btn btn-primary" id="copy-post-btn" data-i18n="share_copy_btn"></button>
           <a class="btn btn-ghost" id="linkedin-open-btn" href="#" target="_blank" data-i18n="share_open_btn"></a>
         </div>
+
+        <div class="li-box">
+          <h4 data-i18n="li_title"></h4>
+          <ol class="li-steps">
+            <li data-i18n="li_step1"></li>
+            <li data-i18n="li_step2"></li>
+            <li data-i18n="li_step3"></li>
+          </ol>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-primary" id="linkedin-add-btn" href="#" target="_blank" data-i18n="li_add_btn"></a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -157,6 +188,12 @@
 <script src="js/data.js"></script>
 <script src="js/content.js"></script>
 <script src="js/content_new.js"></script>
+<script src="js/content_lib.js"></script>
+<script src="js/prog_ai.js"></script>
+<script src="js/prog_ml.js"></script>
+<script src="js/prog_da.js"></script>
+<script src="js/prog_bim.js"></script>
+<script src="js/prog_ind.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script>
@@ -223,7 +260,33 @@
     });
     document.getElementById('linkedin-open-btn').href =
       `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(verifyUrl)}`;
+
+    // LinkedIn "Add certification" — ad, təşkilat, tarix, sertifikat kodu və linki əvvəlcədən doldurulur
+    const issued = new Date(rec.date);
+    const addUrl = 'https://www.linkedin.com/profile/add?' + new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME',
+      name: prog.title[lang === 'en' ? 'en' : 'az'] + ' — Virtual Diploma',
+      organizationName: 'IndustrCons Skills Hub',
+      issueYear: String(issued.getFullYear()),
+      issueMonth: String(issued.getMonth() + 1),
+      certId: rec.certId,
+      certUrl: verifyUrl
+    }).toString();
+    document.getElementById('linkedin-add-btn').href = addUrl;
   }
+
+  // Çap zamanı: məzmun bir A4 səhifəyə sığmırsa, avtomatik kiçildilir
+  (function fitOnePage() {
+    const poster = document.querySelector('.cert-poster');
+    if (!poster) return;
+    const maxH = 1047; // A4 (297mm) − 2×10mm sahə, 96 dpi-də px
+    window.addEventListener('beforeprint', () => {
+      poster.style.zoom = '';
+      const h = poster.getBoundingClientRect().height;
+      if (h > maxH) poster.style.zoom = String(Math.max(0.5, maxH / h - 0.01));
+    });
+    window.addEventListener('afterprint', () => { poster.style.zoom = ''; });
+  })();
 
 </script>
 </body>

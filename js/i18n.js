@@ -508,3 +508,18 @@ Object.assign(I18N.en, {
   next_last_text: "You can now take the programme final test and receive your certificate.",
   next_last_btn: "Go to programme final test"
 });
+
+Object.assign(I18N.az, {
+  li_title: "LinkedIn-ə əlavə et",
+  li_step1: "Virtual Diplom Sertifikatını PDF kimi yükləyin (Çap → PDF olaraq saxla). Bu sənəd bir səhifəyə sığır.",
+  li_step2: "Aşağıdakı düyməyə basın: LinkedIn-də sertifikat formu ad, təşkilat, tarix və sertifikat kodu ilə əvvəlcədən doldurulacaq.",
+  li_step3: "Formada \"Sertifikat faylı\" (və ya \"Upload\") hissəsinə yüklədiyiniz PDF-i özünüz əlavə edin. LinkedIn faylı keçid vasitəsilə avtomatik əlavə etmir.",
+  li_add_btn: "LinkedIn-də sertifikatı əlavə et"
+});
+Object.assign(I18N.en, {
+  li_title: "Add to LinkedIn",
+  li_step1: "Download the Virtual Diploma Certificate as a PDF (Print → Save as PDF). It fits on one page.",
+  li_step2: "Click the button below: LinkedIn's certification form opens with the name, organisation, date and certificate code already filled in.",
+  li_step3: "In the form, upload the PDF yourself in the \"Certificate file\" / \"Upload\" field. LinkedIn cannot attach the file through a link.",
+  li_add_btn: "Add certificate on LinkedIn"
+});
